@@ -36,7 +36,7 @@ uv run uvicorn app.main:app --reload
 Run Seed:
 
 ```bash
-uv run python -m app.core.seed
+uv run python -m app.core.seed 
 ```
 
 ## Git
