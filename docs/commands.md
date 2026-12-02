@@ -30,3 +30,12 @@ Run app local:
 ```bash
 uv run uvicorn app.main:app --reload
 ```
+
+## Git
+
+
+```bash
+git add FileName
+git commit -m ""
+git push
+```
