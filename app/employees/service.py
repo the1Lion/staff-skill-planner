@@ -1,6 +1,9 @@
 import csv, io
 from pydantic import ValidationError
 from app.employees.schemas import EmployeeCreate
+from sqlalchemy.orm import Session
+from sqlalchemy import select
+from app.employees.models import Employee
 
 def parse_employee_csv(content: str) -> tuple[list[EmployeeCreate], list[dict]]:
     """
@@ -55,3 +58,35 @@ def parse_employee_csv(content: str) -> tuple[list[EmployeeCreate], list[dict]]:
 
     return employees, validation_errors
 
+def save_employees(db: Session, employees: list[EmployeeCreate]) -> tuple[list[Employee], list[dict]]:
+    """
+    Saves valid employees to the database.
+
+    Returns a tuple of two lists:
+    1. The saved Employee objects.
+    2. The skipped employees. Each entry has the email and the reason.
+
+    An email that already exists in the database is skipped and reported.
+    Emails are stored in lowercase, so Anna@firma.de and anna@firma.de
+    count as the same address. All employees are saved with a single commit.
+    """
+
+    saved_employees = []
+    validation_errors = []
+
+    db_emails = {email.lower() for email in db.scalars(select(Employee.email))}  # existing emails in the database    
+
+    for employee in employees:
+        if employee.email.lower() in db_emails:
+            validation_errors.append({"email": employee.email, "error": "duplicate email in database"})
+            continue  # skip adding this employee to the database
+
+        data = employee.model_dump()
+        data['email'] = data['email'].lower()  # store email in lowercase
+        db_employee = Employee(**data)
+        db.add(db_employee)
+        saved_employees.append(db_employee)
+        db_emails.add(employee.email.lower()) 
+
+    db.commit()
+    return saved_employees, validation_errors
