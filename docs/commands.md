@@ -31,8 +31,15 @@ Run app local:
 uv run uvicorn app.main:app --reload
 ```
 
-## Git
+## Seed
 
+Run Seed:
+
+```bash
+uv run python -m app.core.seed
+```
+
+## Git
 
 ```bash
 git add FileName
