@@ -1,0 +1,24 @@
+from app.employees.models import Base
+import pytest
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+@pytest.fixture(scope="session")
+def db_engine():
+    # Create the SQLite in-memory engine once per test session
+    engine = create_engine("sqlite:///:memory:")
+    yield engine
+    engine.dispose()
+
+@pytest.fixture
+def db_session(db_engine):
+    # Create all tables fresh before each test
+    Base.metadata.create_all(bind=db_engine)
+    SessionLocal = sessionmaker(bind=db_engine)
+    session = SessionLocal()
+
+    yield session  # Provide the session to the test
+
+    # Teardown: close session and drop all tables for a clean slate
+    session.close()
+    Base.metadata.drop_all(bind=db_engine)
