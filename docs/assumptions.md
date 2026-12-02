@@ -30,11 +30,12 @@ It is a small project, so authentication is left out on purpose. In a real envir
 The import follows an ETL process: extract, transform and load. Every row is validated on its own before anything is saved.
 
 - Valid rows are imported. Invalid rows are skipped and are not corrected or filled with guessed values.
-- The response contains the number of imported rows and a list of errors. Each error has the row number and the reason. The header is row 1, so the first data row is row 2, as the user sees it in Excel.
+- The response contains `imported` (number of imported rows), `invalid_rows` (errors with row number and reason) and `skipped_existing` (see below). The header is row 1, so the first data row is row 2, as the user sees it in Excel.
 - `job_level` is the only optional field. An empty cell becomes `null`. All other fields are required, and a missing value makes the row invalid.
-- A duplicate email is an invalid row. This applies if the email already exists in the database and if it appears twice in the same file. The first occurrence is imported, the later one is reported.
+- If an email appears twice in the same file, the first row is imported and the later ones are reported in `invalid_rows`.
+- If an email already exists in the database, the employee is skipped and reported in `skipped_existing`. These entries contain the email and the reason, not a row number, because the check happens after the file has been parsed.
+- Emails are stored in lowercase, so `Anna@firma.de` and `anna@firma.de` count as the same address.
 - If a required column is missing in the header, the whole file is rejected, because no row can be valid.
-
 ## 6. Skills and proficiency levels
 
 Skills and proficiency levels are not part of the CSV file. They are assigned to an employee through separate API endpoints after the employee has been imported.
