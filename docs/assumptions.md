@@ -27,9 +27,13 @@ It is a small project, so authentication is left out on purpose. In a real envir
 
 ## 5. Invalid CSV rows and values
 
-The import follows an ETL process: extract, transform and load.
+The import follows an ETL process: extract, transform and load. Every row is validated on its own before anything is saved.
 
-Problems in the CSV file are handled before the data is saved. This includes empty values and wrong values, for example a number in a text field. Empty values are replaced with the system's default values. Wrong values are caught and corrected, or replaced with a default value instead.
+- Valid rows are imported. Invalid rows are skipped and are not corrected or filled with guessed values.
+- The response contains the number of imported rows and a list of errors. Each error has the row number and the reason. The header is row 1, so the first data row is row 2, as the user sees it in Excel.
+- `job_level` is the only optional field. An empty cell becomes `null`. All other fields are required, and a missing value makes the row invalid.
+- A duplicate email is an invalid row. This applies if the email already exists in the database and if it appears twice in the same file. The first occurrence is imported, the later one is reported.
+- If a required column is missing in the header, the whole file is rejected, because no row can be valid.
 
 ## 6. Skills and proficiency levels
 
