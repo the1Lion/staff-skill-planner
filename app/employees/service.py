@@ -20,6 +20,15 @@ def parse_employee_csv(content: str) -> tuple[list[EmployeeCreate], list[dict]]:
 
     reader = csv.DictReader(io.StringIO(content))
 
+    # check if the header is correct
+    required_columns = {"first_name", "last_name", "email", "department", "hire_date"}
+    if reader.fieldnames:
+        missing_columns = required_columns - set(reader.fieldnames)
+        if missing_columns:
+            raise ValueError(f"Missing required columns: {', '.join(sorted(missing_columns))}")
+    else:
+        raise ValueError("CSV content is empty or malformed.")
+
     for row_number, row in enumerate(reader, start=2):
         # strip whitespace from each field value
         row = {key: value.strip() if isinstance(value, str) else value for key, value in row.items()}
