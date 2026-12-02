@@ -23,12 +23,14 @@ def parse_employee_csv(content: str) -> tuple[list[EmployeeCreate], list[dict]]:
     for row_number, row in enumerate(reader, start=2):
         # strip whitespace from each field value
         row = {key: value.strip() if isinstance(value, str) else value for key, value in row.items()}
+        if not row.get("job_level"):
+            row["job_level"] = None  # set job_level to None if it's empty
 
         try:
             employee = EmployeeCreate(**row)
             if employee.email.lower() in emails:
                 validation_errors.append({"row": row_number, "error": "duplicate email in file"})
-                continue  # skip adding this employee to the list
+                continue  # skip adding this employee to the listt
             employees.append(employee)
             emails.add(employee.email.lower())
         except ValidationError as e:
