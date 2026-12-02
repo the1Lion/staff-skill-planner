@@ -1,7 +1,10 @@
 from sqlalchemy import CheckConstraint, String, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
+from typing import TYPE_CHECKING
 
+if TYPE_CHECKING:
+    from app.employees.models import Employee  # noqa: F401 (for type checking only)
 
 # 2. skills
 # Column	Description	Constraints
@@ -60,3 +63,7 @@ class EmployeeSkill(Base):
     skill_id: Mapped[int] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
     proficiency_level_id: Mapped[int] = mapped_column(ForeignKey("proficiency_levels.id"), nullable=False)
 
+    # Relationships
+    employee: Mapped["Employee"] = relationship("Employee", back_populates="employee_skills")
+    skill: Mapped["Skill"] = relationship("Skill")
+    proficiency_level: Mapped["ProficiencyLevel"] = relationship("ProficiencyLevel")

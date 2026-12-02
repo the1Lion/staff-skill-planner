@@ -2,6 +2,7 @@ from app.employees.models import Base
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from app.skills import models # noqa: F401  (registers the table with Base)
 
 @pytest.fixture(scope="session")
 def db_engine():
