@@ -90,3 +90,9 @@ def save_employees(db: Session, employees: list[EmployeeCreate]) -> tuple[list[E
 
     db.commit()
     return saved_employees, validation_errors
+
+def get_all_employees(db: Session) -> list[Employee]:
+    """
+    Returns all employees from the database.
+    """
+    return db.scalars(select(Employee)).all()

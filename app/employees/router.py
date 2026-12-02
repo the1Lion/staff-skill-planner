@@ -1,7 +1,8 @@
 from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.core.database import get_db
-from app.employees.service import parse_employee_csv, save_employees
+from app.employees.schemas import EmployeeRead
+from app.employees.service import parse_employee_csv, save_employees, get_all_employees
 
 router = APIRouter(prefix="/employees", tags=["employees"])
 
@@ -24,3 +25,7 @@ def import_employees(file: UploadFile = File(...), db: Session = Depends(get_db)
         "invalid_rows": validation_errors,
         "skipped_existing": skipped_existing
     }
+
+@router.get("/", response_model=list[EmployeeRead])
+def get_employees(db: Session = Depends(get_db)):
+    return get_all_employees(db)
