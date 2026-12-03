@@ -8,13 +8,20 @@ Build image:
 docker build -t staff-skill-planner .
 ```
 
-Run container and delete if exist:
+Run container with specific name and delete it when it stops:
 
 ```bash
-docker run --rm -p 8000:8000 staff-skill-planner
+docker run --rm --name staff-skill-planner -p 8000:8000 staff-skill-planner
+
 ```
 
-## Pytests
+Run seed inside container:
+
+```bash
+docker exec staff-skill-planner uv run --no-dev python -m app.core.seed
+```
+
+## Tests
 
 Run all tests or a test file:
 
@@ -33,8 +40,8 @@ uv run uvicorn app.main:app --reload
 
 ## Seed
 
-Run Seed: the server should be up and running befor the seed run. 
-The seed creates the four proficiency levels: beginner, intermediate, advanced, and expert. It also creates a demo employee and assigns two skills to them: Python at the advanced level and SQLAlchemy at the intermediate level.
+Run Seed: the server must have been started at least once, so the tables exist before the seed runs.
+The seed creates the four proficiency levels: beginner, intermediate, advanced, and expert. It also creates demo employees and assigns skills to them.
 
 ```bash
 uv run python -m app.core.seed 
