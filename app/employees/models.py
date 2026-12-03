@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from app.skills.models import EmployeeSkill
+    from app.onboarding.models import Onboarding
 class Employee(Base):
     __tablename__ = "employees"
 
@@ -18,6 +19,7 @@ class Employee(Base):
     job_level: Mapped[str | None] = mapped_column(String(50))
 
     employee_skills: Mapped[list["EmployeeSkill"]] = relationship("EmployeeSkill", back_populates="employee", cascade="all, delete-orphan")
+    onboardings: Mapped[list["Onboarding"]] = relationship("Onboarding", back_populates="employee", cascade="all, delete-orphan")
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
