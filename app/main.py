@@ -1,12 +1,14 @@
 from fastapi import FastAPI
 from app.core.database import Base, engine
 from app.employees.router import router as employees_router
+from app.skills.router import router as skills_router
 from app.employees import models as employee_models # noqa: F401  (registers the table with Base)
 from app.skills import models as skill_models # noqa: F401  (registers the table with Base)
 
 app = FastAPI()
 Base.metadata.create_all(bind=engine)
 app.include_router(employees_router)
+app.include_router(skills_router)
 
 @app.get("/")
 async def root():
