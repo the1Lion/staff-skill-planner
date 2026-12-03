@@ -33,7 +33,8 @@ uv run uvicorn app.main:app --reload
 
 ## Seed
 
-Run Seed:
+Run Seed: the server should be up and running befor the seed run. 
+The seed creates the four proficiency levels: beginner, intermediate, advanced, and expert. It also creates a demo employee and assigns two skills to them: Python at the advanced level and SQLAlchemy at the intermediate level.
 
 ```bash
 uv run python -m app.core.seed 
