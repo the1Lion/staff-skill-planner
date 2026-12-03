@@ -1,7 +1,7 @@
 
 from sqlalchemy.orm import Session
 from sqlalchemy import select
-from app.skills.models import Skill
+from app.skills.models import Skill, ProficiencyLevel
 
 def get_or_create_skill(db: Session, skill_name: str) -> Skill:
     """ 
@@ -22,4 +22,15 @@ def get_or_create_skill(db: Session, skill_name: str) -> Skill:
         return new_skill
     
     return skill
-    
+
+def get_proficiency_level_by_name(db: Session, level_name: str) -> ProficiencyLevel:
+    """ 
+    Get a proficiency level by name from the database.
+
+    Return proficiency level
+    """
+    normalized_proficiency_level_name = level_name.strip().lower()
+    proficiency_level = db.scalar(select(ProficiencyLevel).where(normalized_proficiency_level_name == ProficiencyLevel.slug))
+    if proficiency_level is None:
+        raise ValueError(f"This proficiency level: {level_name} not found!")
+    return proficiency_level
