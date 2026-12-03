@@ -36,6 +36,19 @@ The import follows an ETL process: extract, transform and load. Every row is val
 - If an email already exists in the database, the employee is skipped and reported in `skipped_existing`. These entries contain the email and the reason, not a row number, because the check happens after the file has been parsed.
 - Emails are stored in lowercase, so `Anna@firma.de` and `anna@firma.de` count as the same address.
 - If a required column is missing in the header, the whole file is rejected, because no row can be valid.
+  
 ## 6. Skills and proficiency levels
 
-Skills and proficiency levels are not part of the CSV file. They are assigned to an employee through separate API endpoints after the employee has been imported.
+Skills and proficiency levels are not included in the CSV file. They are assigned to an employee through separate API endpoints after the employee has been imported.
+
+### Skill slug
+
+When a skill is assigned, the system checks whether it already exists if it does, the existing skill is returned. Otherwise, a new skill is created automatically.
+
+The slug is generated from the skill name by converting it to lowercase and removing leading and trailing whitespace. Whitespace between words is preserved.
+
+For example, `Machine Learning` becomes `machine learning`.
+
+Skill names are case-insensitive when generating slugs. For example, `Python` and `python` produce the same slug and therefore refer to the same skill.
+
+The original skill name is stored exactly as it was first entered.
