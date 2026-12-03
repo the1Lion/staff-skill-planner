@@ -1,26 +1,7 @@
 from datetime import date
 from pydantic import BaseModel, EmailStr, ConfigDict
-
-class SkillRead(BaseModel):
-    id: int
-    name: str
-    slug: str
-
-    model_config = ConfigDict(from_attributes=True)
-class ProficiencyLevelRead(BaseModel):
-    id: int
-    slug: str
-    rank: int
-
-    model_config = ConfigDict(from_attributes=True)
-    
-class EmployeeSkillRead(BaseModel):
-    skill_id: int
-    skill: SkillRead
-    proficiency_level: ProficiencyLevelRead
-
-    model_config = ConfigDict(from_attributes=True)
-
+from app.skills.schemas import EmployeeSkillRead
+ 
 class EmployeeCreate(BaseModel):
     first_name: str
     last_name: str
