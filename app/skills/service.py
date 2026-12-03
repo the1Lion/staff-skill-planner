@@ -1,7 +1,9 @@
 
 from sqlalchemy.orm import Session
 from sqlalchemy import select
-from app.skills.models import Skill, ProficiencyLevel
+from app.skills.models import Skill, ProficiencyLevel, EmployeeSkill
+from app.skills.schemas import EmployeeSkillAssign
+from app.employees.service import get_employee_by_email
 
 def get_or_create_skill(db: Session, skill_name: str) -> Skill:
     """ 
@@ -34,3 +36,30 @@ def get_proficiency_level_by_name(db: Session, level_name: str) -> ProficiencyLe
     if proficiency_level is None:
         raise ValueError(f"This proficiency level: {level_name} not found!")
     return proficiency_level
+
+def assign_or_update_skill(db: Session, employee_skill_assign: EmployeeSkillAssign) -> EmployeeSkill:
+    """ 
+    Assign a skill to an employee, if exisit then update the level
+
+    Return the new EmployeeSkill obj or update the old one. Raise a ValueError when the employee 
+    or the proficiency level dose not exist.
+    """
+    employee = get_employee_by_email(db, employee_skill_assign.employee_email)
+    proficiency_level = get_proficiency_level_by_name(db, employee_skill_assign.proficiency_level_name)
+    skill = get_or_create_skill(db, employee_skill_assign.skill_name)
+
+    employee_skill = db.scalar(select(EmployeeSkill).where(EmployeeSkill.employee_id == employee.id).where(EmployeeSkill.skill_id == skill.id))
+    if employee_skill is None:
+        new_employee_skill = EmployeeSkill(
+            employee_id = employee.id,
+            skill_id = skill.id,
+            proficiency_level_id = proficiency_level.id
+        )
+        db.add(new_employee_skill)
+        db.commit()
+        return new_employee_skill
+
+    employee_skill.proficiency_level = proficiency_level
+    db.commit()
+    return employee_skill
+    
