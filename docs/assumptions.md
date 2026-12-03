@@ -64,3 +64,5 @@ The onboarding holds the overall state and the error message for the whole workf
 - We only start the workflow again if it is `FAILED` or `ROLLED_BACK`.
 - If the onboarding already succeeded, starting it again does nothing, returns the existing state, and we do not roll back.
 - Onboarding is started by its own call for one employee, after the CSV import.
+- A failure can be triggered on purpose using a field in the request, since the steps are only simulated and this lets us demonstrate the rollback.
+- A failed workflow is rolled back as a whole by one function because the steps depend on each other, undoing only the steps that already ran, while the steps table leaves room to undo single steps later.
