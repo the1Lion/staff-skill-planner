@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import select
 from app.employees.models import Employee
 from app.skills.models import EmployeeSkill
+from pydantic import EmailStr
 
 def parse_employee_csv(content: str) -> tuple[list[EmployeeCreate], list[dict]]:
     """
@@ -97,3 +98,13 @@ def get_all_employees(db: Session) -> list[Employee]:
     Returns all employees from the database.
     """
     return db.scalars(select(Employee).options(selectinload(Employee.employee_skills).options(selectinload(EmployeeSkill.proficiency_level), selectinload(EmployeeSkill.skill)))).all()
+
+def get_employee_by_email(db: Session, employee_email: EmailStr) -> Employee:
+    """
+    Returns a employee by email from the database.
+    """
+    normalized_email = employee_email.strip().lower()
+    employee = db.scalar(select(Employee).where(normalized_email == Employee.email))
+    if employee is None:
+        raise ValueError(f"Employee with email {employee_email} not found!")
+    return employee
