@@ -1,9 +1,10 @@
 import csv, io
 from pydantic import ValidationError
 from app.employees.schemas import EmployeeCreate
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import select
 from app.employees.models import Employee
+from app.skills.models import EmployeeSkill
 
 def parse_employee_csv(content: str) -> tuple[list[EmployeeCreate], list[dict]]:
     """
@@ -95,4 +96,4 @@ def get_all_employees(db: Session) -> list[Employee]:
     """
     Returns all employees from the database.
     """
-    return db.scalars(select(Employee)).all()
+    return db.scalars(select(Employee).options(selectinload(Employee.employee_skills).options(selectinload(EmployeeSkill.proficiency_level), selectinload(EmployeeSkill.skill)))).all()
