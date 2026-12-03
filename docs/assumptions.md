@@ -67,3 +67,8 @@ The onboarding holds the overall state and the error message for the whole workf
 - A failure can be triggered on purpose using a field in the request, since the steps are only simulated and this lets us demonstrate the rollback.
 - A failed workflow is rolled back as a whole by one function because the steps depend on each other, undoing only the steps that already ran, while the steps table leaves room to undo single steps later.
 - The result of onboarding route gives the whole onboarding body back also the state and the error message if there is any and also the list of all steps each with state. like this we have a whole overview of the onboarding and of the error message if the workflow failed.
+
+## 8. Search
+
+- Search after skill name in backend the skill name will be converted to a slug will be lowered and the whitespaces at the beginn and end of a string will be removed, like this we can easly find the skill.
+- We search in a minimal level logic that means, all ranks above the searched rank will be returend. As example who search after advanced will get the advanced and expert.
