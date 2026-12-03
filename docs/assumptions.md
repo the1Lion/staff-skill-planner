@@ -52,3 +52,15 @@ For example, `Machine Learning` becomes `machine learning`.
 Skill names are case-insensitive when generating slugs. For example, `Python` and `python` produce the same slug and therefore refer to the same skill.
 
 The original skill name is stored exactly as it was first entered.
+
+## 7. Onboarding Workflow and Rollback
+
+The onboarding holds the overall state and the error message for the whole workflow across many steps. Each step points to `onboarding_steps` and also has its own state. If one or more steps fail, we show this in the onboarding. That way, we know how to roll back (compensate) the steps so we can start over from the beginning. If the workflow succeeds, we get the onboarding from the database and return it.
+
+- If a step fails, we roll back all steps of the workflow and set the onboarding state to `ROLLED_BACK`. We keep the error message so we can still see what went wrong and avoid the same mistake next time.
+- When we retry an onboarding workflow, we create a new onboarding record and keep the old failed one as history.
+- We set the state to `FAILED` if the rollback itself fails.
+- We do not delete the employee during a rollback: the data stays saved, you can see what went wrong, and nothing has to be entered again.
+- We only start the workflow again if it is `FAILED` or `ROLLED_BACK`.
+- If the onboarding already succeeded, starting it again does nothing, returns the existing state, and we do not roll back.
+- Onboarding is started by its own call for one employee, after the CSV import.
