@@ -1,6 +1,7 @@
 
 from sqlalchemy.orm import Session
 from sqlalchemy import select
+from app.employees.models import Employee
 from app.skills.models import Skill, ProficiencyLevel, EmployeeSkill
 from app.skills.schemas import EmployeeSkillAssign
 from app.employees.service import get_employee_by_email
@@ -62,4 +63,17 @@ def assign_or_update_skill(db: Session, employee_skill_assign: EmployeeSkillAssi
     employee_skill.proficiency_level = proficiency_level
     db.commit()
     return employee_skill
-    
+
+
+def search_employees_by_skill(db: Session, skill_name: str, proficiency_level_name: str) -> list[Employee]:
+    """
+    Search employee by a skill
+
+    Return a list of all employees with same skill_name and with same or above proficiency_level_name
+    """
+
+    skill_slug = skill_name.strip().lower()
+    employee_level_rank = get_proficiency_level_by_name(db, proficiency_level_name).rank
+
+    employees = db.scalars(select(Employee).join(EmployeeSkill).join(Skill).join(ProficiencyLevel).where(Skill.slug == skill_slug, ProficiencyLevel.rank >= employee_level_rank)).all()
+    return employees
