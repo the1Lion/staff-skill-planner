@@ -1,4 +1,5 @@
-from pydantic import BaseModel, EmailStr, ConfigDict
+from pydantic import BaseModel, EmailStr, ConfigDict, Field
+from typing import Literal
 
 class SkillRead(BaseModel):
     id: int
@@ -16,7 +17,7 @@ class ProficiencyLevelRead(BaseModel):
 class EmployeeSkillAssign(BaseModel):
     employee_email: EmailStr
     skill_name: str
-    proficiency_level_name: str
+    proficiency_level_name: Literal["beginner","intermediate", "advanced", "expert"]
 
 class EmployeeSkillRead(BaseModel):
     skill_id: int
