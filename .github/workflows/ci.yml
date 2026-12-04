@@ -1,0 +1,24 @@
+name: CI
+
+permissions:  
+    contents: read
+    
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: setup-uv
+        uses: astral-sh/setup-uv@v7
+      - name: uv
+        run: uv sync
+      - name: pytest
+        run: uv run pytest
