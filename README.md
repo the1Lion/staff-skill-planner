@@ -82,6 +82,10 @@ If I had more time, I would add more tests and endpoints for additional use case
 
 I would also create real onboarding scenarios instead of using only dummy steps. Additionally, I would implement the ability to roll back a specific step.
 
+### CD
+
+As a next step, I plan to automatically build the Docker image and publish it to a container registry after the tests pass.
+
 ## AI Use
 
 In this project, I used AI tools as helpful assistants for initial research and conception, correcting the English descriptions in my Markdown files, and understanding code errors.
