@@ -56,6 +56,8 @@ I have also created a CI workflow in `.github/workflows/ci.yml`. It is a simple 
 
 To learn how to run the tests locally, see the commands documented in `docs/commands.md`.
 
+I also use Ruff to check the code for linting issues, with the linting rules defined in `pyproject.toml`.
+
 ## API Endpoints
 
 Start the tool and open `/docs` to see the Swagger UI, which displays all API endpoints and their schemas.

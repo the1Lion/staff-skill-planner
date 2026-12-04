@@ -54,3 +54,21 @@ git add FileName
 git commit -m ""
 git push
 ```
+
+## Lint
+
+Ruff is a Python tool used to detect code style issues and import-related problems.
+
+Run the following command to check the code:
+
+```bash
+uv run ruff check .
+```
+
+If Ruff finds problems that can be fixed automatically, use the `--fix` option:
+
+```bash
+uv run ruff check . --fix
+```
+
+This automatically fixes supported issues. Any remaining problems must be fixed manually.
