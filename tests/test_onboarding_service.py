@@ -1,8 +1,14 @@
+from datetime import date
+
 from app.employees.models import Employee
 from app.onboarding.schemas import OnboardingStart
-from app.onboarding.service import start_onboarding
-from datetime import date
-from app.onboarding.service import STATUS_COMPLETED, STATUS_ROLLED_BACK, STATUS_FAILED, STATUS_PENDING
+from app.onboarding.service import (
+    STATUS_COMPLETED,
+    STATUS_FAILED,
+    STATUS_PENDING,
+    STATUS_ROLLED_BACK,
+    start_onboarding,
+)
 
 
 def test_start_onboarding_completes_all_steps(db_session):

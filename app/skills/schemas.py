@@ -1,5 +1,7 @@
-from pydantic import BaseModel, EmailStr, ConfigDict, Field
 from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, EmailStr
+
 
 class SkillRead(BaseModel):
     id: int

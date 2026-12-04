@@ -1,13 +1,15 @@
 
 from datetime import date
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
 from app.core.database import SessionLocal
 from app.employees.models import Employee
+from app.onboarding.models import Onboarding as OnboardingModel  # noqa: F401
 from app.skills.models import ProficiencyLevel
 from app.skills.schemas import EmployeeSkillAssign
 from app.skills.service import assign_or_update_skill
-from app.onboarding.models import Onboarding as OnboardingModel  # noqa: F401
 
 
 def seed_proficiency_levels(db: Session):

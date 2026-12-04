@@ -1,4 +1,5 @@
 import pytest
+
 from app.employees.service import parse_employee_csv
 
 HEADER = "first_name,last_name,email,department,hire_date,job_level"
@@ -40,7 +41,7 @@ def test_empty_job_level_becomes_none():
     csv_content = CSV_TEMPLATE.format(
         "Anna,Meier,anna@firma.de,IT,2020-01-01,"  # Empty job_level
     )
-    employees, validation_errors = parse_employee_csv(csv_content)
+    employees, _validation_errors = parse_employee_csv(csv_content)
     assert len(employees) == 1
     assert employees[0].job_level is None
 

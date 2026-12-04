@@ -1,12 +1,14 @@
 from datetime import date
-from sqlalchemy import String
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.core.database import Base
 from typing import TYPE_CHECKING
 
+from sqlalchemy import String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.core.database import Base
+
 if TYPE_CHECKING:
-    from app.skills.models import EmployeeSkill
     from app.onboarding.models import Onboarding
+    from app.skills.models import EmployeeSkill
 class Employee(Base):
     __tablename__ = "employees"
 

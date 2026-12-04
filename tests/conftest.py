@@ -1,9 +1,11 @@
-from app.employees.models import Base
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from app.skills import models as skills_models # noqa: F401  (registers the table with Base)
-from app.onboarding import models as onboarding_models # noqa: F401  (registers the table with Base)
+
+from app.employees.models import Base
+from app.onboarding import models as onboarding_models  # noqa: F401  (registers the table with Base)
+from app.skills import models as skills_models  # noqa: F401  (registers the table with Base)
+
 
 @pytest.fixture(scope="session")
 def db_engine():

@@ -1,4 +1,5 @@
 from datetime import date
+
 from app.employees.models import Employee
 from app.skills.models import ProficiencyLevel
 from app.skills.schemas import EmployeeSkillAssign

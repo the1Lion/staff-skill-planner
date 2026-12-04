@@ -1,8 +1,10 @@
+from datetime import date
+
+from app.employees.models import Employee
 from app.employees.schemas import EmployeeCreate
 from app.employees.service import get_all_employees, save_employees
-from app.employees.models import Employee
-from app.skills.models import Skill, ProficiencyLevel, EmployeeSkill
-from datetime import date
+from app.skills.models import EmployeeSkill, ProficiencyLevel, Skill
+
 
 def test_save_employees_persists_employee(db_session):
     employee = EmployeeCreate(

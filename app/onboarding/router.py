@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+
 from app.core.database import get_db
 from app.onboarding.schemas import OnboardingRead, OnboardingStart
 from app.onboarding.service import start_onboarding

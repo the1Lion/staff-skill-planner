@@ -1,7 +1,10 @@
 from datetime import date
-from pydantic import BaseModel, EmailStr, ConfigDict
+
+from pydantic import BaseModel, ConfigDict, EmailStr
+
 from app.skills.schemas import EmployeeSkillRead
- 
+
+
 class EmployeeCreate(BaseModel):
     first_name: str
     last_name: str

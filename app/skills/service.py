@@ -1,10 +1,12 @@
 
-from sqlalchemy.orm import Session
 from sqlalchemy import select
+from sqlalchemy.orm import Session
+
 from app.employees.models import Employee
-from app.skills.models import Skill, ProficiencyLevel, EmployeeSkill
-from app.skills.schemas import EmployeeSkillAssign
 from app.employees.service import get_employee_by_email
+from app.skills.models import EmployeeSkill, ProficiencyLevel, Skill
+from app.skills.schemas import EmployeeSkillAssign
+
 
 def get_or_create_skill(db: Session, skill_name: str) -> Skill:
     """ 

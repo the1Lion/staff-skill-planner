@@ -1,10 +1,12 @@
-from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
+from typing import Literal
+
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy.orm import Session
+
 from app.core.database import get_db
 from app.employees.schemas import EmployeeRead
-from app.employees.service import parse_employee_csv, save_employees, get_all_employees
+from app.employees.service import get_all_employees, parse_employee_csv, save_employees
 from app.skills.service import search_employees_by_skill
-from typing import Literal
 
 router = APIRouter(prefix="/employees", tags=["employees"])
 

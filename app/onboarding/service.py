@@ -1,11 +1,11 @@
-from sqlalchemy.orm import Session
+from datetime import UTC, datetime
+
 from sqlalchemy import select
-from app.onboarding.schemas import OnboardingStart
+from sqlalchemy.orm import Session
+
 from app.employees.service import get_employee_by_email
 from app.onboarding.models import Onboarding, OnboardingStep
-from datetime import datetime, timezone
-
-
+from app.onboarding.schemas import OnboardingStart
 
 STATUS_PENDING = "pending"
 STATUS_COMPLETED = "completed"
@@ -30,7 +30,6 @@ def undo_step(step_name: str):
     """
     Undo a specific step. In a real scenario as example an account wil be deleted.
     """
-    pass
 
 def start_onboarding(db: Session, onboarding_start: OnboardingStart) -> Onboarding:
     """
@@ -54,15 +53,15 @@ def start_onboarding(db: Session, onboarding_start: OnboardingStart) -> Onboardi
 
     try:
         for step in onboarding.steps:
-            step.started_at = datetime.now(timezone.utc)
+            step.started_at = datetime.now(UTC)
             simulate_step(step.step_name, onboarding_start.fail_at_step)
             step.status = STATUS_COMPLETED
-            step.finished_at = datetime.now(timezone.utc)
+            step.finished_at = datetime.now(UTC)
             completed_steps.append(step)
         onboarding.status = STATUS_COMPLETED
     except RuntimeError as e:
         step.status = STATUS_FAILED
-        step.finished_at = datetime.now(timezone.utc)
+        step.finished_at = datetime.now(UTC)
 
         for done_step in reversed(completed_steps):
             undo_step(done_step.step_name)

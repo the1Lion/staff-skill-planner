@@ -1,11 +1,14 @@
-import csv, io
-from pydantic import ValidationError
-from app.employees.schemas import EmployeeCreate
-from sqlalchemy.orm import Session, selectinload
+import csv
+import io
+
+from pydantic import EmailStr, ValidationError
 from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
+
 from app.employees.models import Employee
+from app.employees.schemas import EmployeeCreate
 from app.skills.models import EmployeeSkill
-from pydantic import EmailStr
+
 
 def parse_employee_csv(content: str) -> tuple[list[EmployeeCreate], list[dict]]:
     """
